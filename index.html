@@ -47,17 +47,6 @@
       box-shadow: 0 20px 50px rgba(0,0,0,0.35);
       text-align: center;
     }
-    .auth-badge {
-      display: inline-block;
-      background: #edf2ef;
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.8px;
-      padding: 5px 14px;
-      border-radius: 99px;
-      margin-bottom: 10px;
-    }
     .auth-logo {
       width: 78px;
       height: 78px;
@@ -71,6 +60,17 @@
       font-size: 32px;
       color: var(--primary);
       font-weight: 700;
+    }
+    .auth-badge {
+      display: inline-block;
+      background: #edf2ef;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 10px;
     }
     .auth-title { font-size: 22px; font-weight: 700; color: var(--primary); margin: 0 0 4px; }
     .auth-sub { font-size: 13px; color: var(--muted); margin: 0 0 20px; line-height: 1.4; }
@@ -96,11 +96,11 @@
     .auth-tab.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
 
     /* ===== Form Elements ===== */
-    .field { text-align: left; margin-bottom: 14px; }
+    .field { text-align: left; margin-bottom: 12px; }
     .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--primary); }
     .field input, .field select, .field textarea {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border: 1.5px solid var(--border);
       border-radius: 12px;
       font-family: inherit;
@@ -132,7 +132,8 @@
     .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #1b2822; }
     .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; width: auto; }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; width: auto; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 
     /* ===== App Shell ===== */
     #appScreen { display: none; padding-bottom: 84px; }
@@ -151,7 +152,7 @@
     .topbar-left { display: flex; align-items: center; gap: 10px; }
     .topbar-title { font-size: 16px; font-weight: 700; line-height: 1.1; }
     .topbar-sub { font-size: 11px; color: var(--gold-light); }
-    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .container { max-width: 780px; margin: 0 auto; padding: 14px; }
     .card {
       background: var(--card);
       border-radius: 18px;
@@ -220,7 +221,6 @@
       padding: 20px;
       pointer-events: none;
     }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 
     /* ===== Bottom Nav ===== */
     .bottom-nav {
@@ -280,8 +280,115 @@
       padding: 6px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
+      font-size: 13px;
     }
-    .key-item select { width: auto; padding: 4px 6px; font-size: 13px; }
+    .key-item select { width: auto; padding: 4px 6px; font-size: 13px; border-radius: 8px; }
+
+    /* ===== OMR Printable Sheet ===== */
+    #sheetPreviewWrap {
+      background: #e5e9e7;
+      padding: 12px;
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+    .omr-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 26px;
+      position: relative;
+      border: 1.5px solid #222;
+      font-family: 'Sarabun', sans-serif;
+      color: #000;
+    }
+    /* 4 Corner Registration Marks */
+    .reg-mark {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #000;
+    }
+    .rm-tl { top: 10px; left: 10px; }
+    .rm-tr { top: 10px; right: 10px; }
+    .rm-bl { bottom: 10px; left: 10px; }
+    .rm-br { bottom: 10px; right: 10px; }
+
+    .sheet-header {
+      text-align: center;
+      border-bottom: 1.5px solid #000;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .sheet-header h2 { margin: 0; font-size: 17px; font-weight: 700; }
+    .sheet-header p { margin: 2px 0; font-size: 12px; }
+    .student-info-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 8px;
+      font-size: 12px;
+      border: 1px solid #444;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+    }
+    .student-info-bar div { border-bottom: 1px dotted #666; padding-bottom: 2px; }
+
+    /* Normal Grid Sheet */
+    .normal-grid {
+      display: grid;
+      gap: 8px;
+    }
+    .normal-col {
+      border: 1px solid #555;
+      border-radius: 4px;
+      padding: 4px 6px;
+    }
+    .q-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 0;
+      border-bottom: 1px dashed #ddd;
+      font-size: 11px;
+    }
+    .q-row:last-child { border-bottom: none; }
+    .q-num { font-weight: 700; width: 22px; display: inline-block; }
+    .bubbles { display: flex; gap: 5px; }
+    .bubble {
+      width: 15px;
+      height: 15px;
+      border: 1.3px solid #000;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .sheet-footer {
+      text-align: center;
+      font-size: 10px;
+      color: #444;
+      margin-top: 10px;
+      border-top: 1px solid #ccc;
+      padding-top: 5px;
+    }
+
+    /* Circular Anti-Cheat SVG */
+    .circular-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .circular-wrap svg {
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+    }
 
     /* ===== Toast ===== */
     #toast {
@@ -300,6 +407,26 @@
       border: 1px solid var(--gold);
       max-width: 90%;
       text-align: center;
+    }
+
+    /* ===== Print CSS (ซ่อนทุกอย่างยกเว้นกระดาษคำตอบ A4) ===== */
+    @media print {
+      @page { size: A4 portrait; margin: 6mm; }
+      body { background: #fff !important; margin: 0; padding: 0; }
+      #authScreen, .topbar, .bottom-nav, .no-print, #toast { display: none !important; }
+      #appScreen { display: block !important; padding: 0 !important; }
+      .container { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+      .tab-page { display: none !important; }
+      #tab-sheet { display: block !important; }
+      .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+      #sheetPreviewWrap { background: #fff !important; padding: 0 !important; }
+      .omr-sheet {
+        max-width: 100% !important;
+        border: 1px solid #000 !important;
+        padding: 18px 20px !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -386,7 +513,6 @@
           <button class="btn btn-gold" id="btnStartCam" onclick="toggleCamera()">📷 เปิดกล้องสด (มีกรอบ)</button>
           <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">🖼️ เลือกรูปจากอัลบั้ม</button>
         </div>
-        <button class="btn btn-outline" style="margin-bottom:8px;" id="btnCapture" onclick="captureFrame()" style="display:none;">⚡ ถ่ายภาพและตรวจทันที</button>
         <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleImageFile(event)">
         <input type="file" id="camBackupInput" accept="image/*" capture="environment" style="display:none;" onchange="handleImageFile(event)">
         <button class="btn" style="background:#546e63;color:#fff;font-size:13px;padding:10px;" onclick="document.getElementById('camBackupInput').click()">ใช้กล้องเครื่อง (สำรองหากกล้องสดเปิดไม่ได้)</button>
@@ -408,7 +534,7 @@
           <label>เลือกนักเรียน</label>
           <select id="scanStudentSelect"></select>
         </div>
-        <div class="field" id="manualScoreWrap">
+        <div class="field">
           <label>คะแนนที่ได้ (ตรวจจากกล้องหรือกรอกแก้ไขได้)</label>
           <div style="display:flex;gap:8px;align-items:center;">
             <input type="number" id="scanScoreInput" min="0" value="0" style="font-size:18px;font-weight:700;text-align:center;">
@@ -419,10 +545,10 @@
       </div>
     </div>
 
-    <!-- ===== TAB 2: ANSWER KEYS ===== -->
+    <!-- ===== TAB 2: ANSWER KEYS (10 - 100 ข้อ) ===== -->
     <div id="tab-keys" class="tab-page">
       <div class="card">
-        <h3 class="card-title">จัดการเฉลยข้อสอบ</h3>
+        <h3 class="card-title">จัดการเฉลยข้อสอบ (รองรับ 10–100 ข้อ)</h3>
         <div class="btn-row">
           <div class="field">
             <label>รหัสวิชา</label>
@@ -435,8 +561,8 @@
         </div>
         <div class="btn-row">
           <div class="field">
-            <label>จำนวนข้อ</label>
-            <input type="number" id="keyCount" value="20" min="5" max="100" onchange="renderKeyGrid()">
+            <label>จำนวนข้อ (10–100)</label>
+            <input type="number" id="keyCount" value="20" min="10" max="100" onchange="renderKeyGrid()">
           </div>
           <div class="field">
             <label>ตัวเลือก</label>
@@ -451,20 +577,71 @@
       </div>
     </div>
 
-    <!-- ===== TAB 3: SHEET GENERATOR ===== -->
+    <!-- ===== TAB 3: SHEET GENERATOR (แบบปกติ & วงกลมกันลอก 10-100 ข้อ) ===== -->
     <div id="tab-sheet" class="tab-page">
-      <div class="card">
-        <h3 class="card-title">สร้างและพิมพ์กระดาษคำตอบ</h3>
-        <p class="card-desc">กระดาษคำตอบมาตรฐานพร้อมจุดดำ 4 มุม สำหรับโรงเรียนบ้านท่าค้ำ (ไตรราษฎร์บำรุง)</p>
-        <div class="field">
-          <label>จำนวนข้อ</label>
-          <select id="sheetNumQ">
-            <option value="20">20 ข้อ</option>
-            <option value="30">30 ข้อ</option>
-            <option value="40">40 ข้อ</option>
-          </select>
+      <div class="card no-print">
+        <h3 class="card-title">สร้างและพิมพ์กระดาษคำตอบ (A4)</h3>
+        <p class="card-desc">รองรับการฝนด้วยปากกาหรือดินสอ 2B • มีจุดดำ 4 มุมสำหรับสแกน • ซ่อนเมนูอัตโนมัติตอนสั่งพิมพ์</p>
+
+        <div class="btn-row">
+          <div class="field">
+            <label>รูปแบบกระดาษคำตอบ</label>
+            <select id="sheetStyle" onchange="renderSheetPreview()">
+              <option value="normal">แบบปกติ (ตารางคอลัมน์)</option>
+              <option value="circular">แบบวงกลม (กันลอก)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>จำนวนข้อ (10–100 ข้อ)</label>
+            <input type="number" id="sheetNumQ" value="40" min="10" max="100" onchange="renderSheetPreview()">
+          </div>
         </div>
-        <button class="btn btn-primary" onclick="window.print()">🖨️ สั่งพิมพ์หน้านี้ / บันทึก PDF</button>
+
+        <div class="btn-row">
+          <div class="field">
+            <label>ตัวเลือกคำตอบ</label>
+            <select id="sheetLang" onchange="renderSheetPreview()">
+              <option value="th">ก ข ค ง</option>
+              <option value="en">A B C D</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ชื่อวิชา / หัวข้อ (แสดงหัวกระดาษ)</label>
+            <input type="text" id="sheetTitle" value="แบบทดสอบวัดผล" oninput="renderSheetPreview()">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="renderSheetPreview()">🔄 อัปเดตตัวอย่าง</button>
+          <button class="btn btn-primary" onclick="window.print()">🖨️ สั่งพิมพ์ / บันทึก PDF</button>
+        </div>
+      </div>
+
+      <!-- พื้นที่ตัวอย่างกระดาษคำตอบ (จะถูกพิมพ์เฉพาะส่วนนี้) -->
+      <div id="sheetPreviewWrap">
+        <div class="omr-sheet" id="printableSheet">
+          <div class="reg-mark rm-tl"></div>
+          <div class="reg-mark rm-tr"></div>
+          <div class="reg-mark rm-bl"></div>
+          <div class="reg-mark rm-br"></div>
+
+          <div class="sheet-header">
+            <h2 id="sheetHeaderTitle">กระดาษคำตอบแบบทดสอบวัดผล</h2>
+            <p>โรงเรียนบ้านท่าค้ำ (ไตรราษฎร์บำรุง) • สพป.น่าน เขต 2</p>
+          </div>
+
+          <div class="student-info-bar">
+            <div><strong>ชื่อ-สกุล:</strong> ___________________________</div>
+            <div><strong>ชั้น:</strong> _________ <strong>เลขที่:</strong> ____</div>
+            <div><strong>คะแนน:</strong> _____ / <span id="sheetTotalLabel">40</span></div>
+          </div>
+
+          <div id="sheetBodyArea"></div>
+
+          <div class="sheet-footer">
+            คำชี้แจง: ใช้ดินสอ 2B หรือปากกาฝนวงกลมให้เต็มวงทึบ • ห้ามขีดเขียนทับจุดสี่เหลี่ยมสีดำทั้ง 4 มุม
+          </div>
+        </div>
       </div>
     </div>
 
@@ -512,7 +689,7 @@
   </div>
 
   <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
+  <nav class="bottom-nav no-print">
     <button class="nav-btn active" onclick="switchTab('scan', this)"><div class="nav-icon">📷</div>สแกน</button>
     <button class="nav-btn" onclick="switchTab('keys', this)"><div class="nav-icon">☑️</div>เฉลย</button>
     <button class="nav-btn" onclick="switchTab('sheet', this)"><div class="nav-icon">📄</div>กระดาษ</button>
@@ -522,19 +699,18 @@
 </div>
 
 <script>
-  // ====== ตั้งค่า API Google Apps Script ======
-  const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbw-NEsi1dJs5y6idpgKoKvBCceco52XRn25qpQ8sOrolO-yZYs18tMSFFiQgrUIpV9fUA/exec';
+  // ====== ตั้งค่า API Google Apps Script (ชุดเดียวทั้งไฟล์) ======
+  const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxXoDxPGBIEcY3i8lh-C5NMSIKgWtwLjfjky_LQ6fASOzCtxL5VqDMOLUYb5zoUel-Tfw/exec';
 
   async function callAPI(action, payload = {}) {
     const res = await fetch(GAS_API_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // เลี่ยง CORS Preflight
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action, payload })
     });
     return await res.json();
   }
 
-  // ตัวจำลอง google.script.run สำหรับเชื่อมต่อ Apps Script
   const google = {
     script: {
       run: {
@@ -625,6 +801,7 @@
     document.getElementById('userBadge').textContent = currentUser.fullname || currentUser.username;
     loadInitialData();
     renderKeyGrid();
+    renderSheetPreview();
   }
 
   // ====== Navigation ======
@@ -634,6 +811,7 @@
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     if (tab !== 'scan') stopCamera();
+    if (tab === 'sheet') renderSheetPreview();
     if (tab === 'results') loadResults();
     if (tab === 'students') loadStudents();
   }
@@ -701,9 +879,13 @@
     }).deleteStudent(id);
   }
 
-  // ====== Answer Key ======
+  // ====== Answer Key (10-100 ข้อ) ======
   function renderKeyGrid() {
-    const count = parseInt(document.getElementById('keyCount').value, 10) || 20;
+    let count = parseInt(document.getElementById('keyCount').value, 10) || 20;
+    if (count < 10) count = 10;
+    if (count > 100) count = 100;
+    document.getElementById('keyCount').value = count;
+
     const lang = document.getElementById('keyLang').value;
     const opts = lang === 'th' ? ['ก','ข','ค','ง'] : ['A','B','C','D'];
     const grid = document.getElementById('keyGrid');
@@ -718,7 +900,7 @@
   function saveKeyData() {
     const code = document.getElementById('keyCode').value.trim();
     const name = document.getElementById('keyName').value.trim();
-    const count = parseInt(document.getElementById('keyCount').value, 10) || 20;
+    const count = Math.min(100, Math.max(10, parseInt(document.getElementById('keyCount').value, 10) || 20));
     const lang = document.getElementById('keyLang').value;
     if (!code || !name) return showToast('กรุณากรอกรหัสวิชาและชื่อวิชา');
     const answers = {};
@@ -740,7 +922,105 @@
     });
   }
 
-  // ====== Camera & Live Scanner (GitHub Pages HTTPS Ready) ======
+  // ====== Sheet Generator: แบบปกติ & แบบวงกลมกันลอก (10-100 ข้อ) ======
+  function renderSheetPreview() {
+    let numQ = parseInt(document.getElementById('sheetNumQ').value, 10) || 40;
+    if (numQ < 10) numQ = 10;
+    if (numQ > 100) numQ = 100;
+    document.getElementById('sheetNumQ').value = numQ;
+
+    const style = document.getElementById('sheetStyle').value;
+    const lang = document.getElementById('sheetLang').value;
+    const title = document.getElementById('sheetTitle').value.trim() || 'แบบทดสอบวัดผล';
+    const opts = lang === 'th' ? ['ก','ข','ค','ง'] : ['A','B','C','D'];
+
+    document.getElementById('sheetHeaderTitle').textContent = `กระดาษคำตอบ: ${title}`;
+    document.getElementById('sheetTotalLabel').textContent = numQ;
+
+    const bodyArea = document.getElementById('sheetBodyArea');
+    if (style === 'normal') {
+      // จัดคอลัมน์อัตโนมัติ (ไม่เกิน 25 ข้อต่อคอลัมน์)
+      const cols = Math.min(4, Math.ceil(numQ / 25));
+      const perCol = Math.ceil(numQ / cols);
+      let html = `<div class="normal-grid" style="grid-template-columns: repeat(${cols}, 1fr);">`;
+      for (let c = 0; c < cols; c++) {
+        const start = c * perCol + 1;
+        const end = Math.min(numQ, (c + 1) * perCol);
+        if (start > numQ) break;
+        html += `<div class="normal-col">`;
+        for (let q = start; q <= end; q++) {
+          html += `<div class="q-row"><span class="q-num">${q}.</span><div class="bubbles">`;
+          opts.forEach(o => { html += `<span class="bubble">${o}</span>`; });
+          html += `</div></div>`;
+        }
+        html += `</div>`;
+      }
+      html += `</div>`;
+      bodyArea.innerHTML = html;
+    } else {
+      // แบบวงกลมกันลอก (SVG Radial Anti-Cheat)
+      const size = 600;
+      const cx = size / 2;
+      const cy = size / 2;
+      const twoRings = numQ > 50;
+      const outerCount = twoRings ? Math.ceil(numQ / 2) : numQ;
+      const innerCount = twoRings ? (numQ - outerCount) : 0;
+
+      let svg = `<div class="circular-wrap"><svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="288" fill="none" stroke="#143628" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="58" fill="#f7f9f8" stroke="#143628" stroke-width="1.5"/>`;
+      svg += `<text x="${cx}" y="${cy - 6}" text-anchor="middle" font-size="13" font-weight="bold" fill="#143628">แบบวงกลม</text>`;
+      svg += `<text x="${cx}" y="${cy + 12}" text-anchor="middle" font-size="11" fill="#333">กันลอก (${numQ} ข้อ)</text>`;
+
+      // วงแหวนนอก
+      for (let i = 0; i < outerCount; i++) {
+        const qNum = i + 1;
+        const angle = (i / outerCount) * Math.PI * 2 - Math.PI / 2;
+        const rNum = 272;
+        const nx = cx + rNum * Math.cos(angle);
+        const ny = cy + rNum * Math.sin(angle);
+        svg += `<text x="${nx}" y="${ny + 3}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#000">${qNum}</text>`;
+
+        const rBase = twoRings ? 250 : 244;
+        const rStep = twoRings ? 16 : 20;
+        const bRadius = twoRings ? 6.5 : 7.5;
+
+        opts.forEach((opt, ci) => {
+          const r = rBase - ci * rStep;
+          const bx = cx + r * Math.cos(angle);
+          const by = cy + r * Math.sin(angle);
+          svg += `<circle cx="${bx}" cy="${by}" r="${bRadius}" fill="#fff" stroke="#000" stroke-width="1.1"/>`;
+          svg += `<text x="${bx}" y="${by + 2.8}" text-anchor="middle" font-size="7" font-weight="600" fill="#000">${opt}</text>`;
+        });
+      }
+
+      // วงแหวนใน (กรณีมากกว่า 50 ข้อ)
+      if (twoRings) {
+        svg += `<circle cx="${cx}" cy="${cy}" r="184" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="3 3"/>`;
+        for (let i = 0; i < innerCount; i++) {
+          const qNum = outerCount + i + 1;
+          const angle = (i / innerCount) * Math.PI * 2 - Math.PI / 2;
+          const rNum = 171;
+          const nx = cx + rNum * Math.cos(angle);
+          const ny = cy + rNum * Math.sin(angle);
+          svg += `<text x="${nx}" y="${ny + 3}" text-anchor="middle" font-size="9" font-weight="bold" fill="#000">${qNum}</text>`;
+
+          opts.forEach((opt, ci) => {
+            const r = 152 - ci * 16;
+            const bx = cx + r * Math.cos(angle);
+            const by = cy + r * Math.sin(angle);
+            svg += `<circle cx="${bx}" cy="${by}" r="6.2" fill="#fff" stroke="#000" stroke-width="1"/>`;
+            svg += `<text x="${bx}" y="${by + 2.5}" text-anchor="middle" font-size="6.8" font-weight="600" fill="#000">${opt}</text>`;
+          });
+        }
+      }
+
+      svg += `</svg></div>`;
+      bodyArea.innerHTML = svg;
+    }
+  }
+
+  // ====== Camera & Live Scanner (Safari/iOS Ready) ======
   async function toggleCamera() {
     if (isCameraOn) {
       captureFrame();
@@ -783,12 +1063,11 @@
     if (!video.videoWidth) return;
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(video, 0, 0);
+    canvas.getContext('2d').drawImage(video, 0, 0);
     video.style.display = 'none';
     canvas.style.display = 'block';
     stopCamera();
-    document.getElementById('scannerStatus').textContent = 'จับภาพสำเร็จ! กรุณาตรวจสอบและกดบันทึกคะแนน';
+    document.getElementById('scannerStatus').textContent = 'จับภาพสำเร็จ! ตรวจสอบคะแนนและกดบันทึก';
     showToast('จับภาพกระดาษคำตอบแล้ว');
   }
 
@@ -804,7 +1083,7 @@
       document.getElementById('cameraVideo').style.display = 'none';
       document.getElementById('camPlaceholder').style.display = 'none';
       canvas.style.display = 'block';
-      document.getElementById('scannerStatus').textContent = 'โหลดภาพสำเร็จ! กรุณาตรวจสอบและกดบันทึกคะแนน';
+      document.getElementById('scannerStatus').textContent = 'โหลดภาพสำเร็จ! ตรวจสอบคะแนนและกดบันทึก';
       showToast('โหลดภาพเรียบร้อย');
     };
     img.src = URL.createObjectURL(file);
