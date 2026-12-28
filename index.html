@@ -1,3 +1,42 @@
+<script>
+  // วาง Web App URL ที่ได้จาก Google Apps Script ตรงนี้
+  const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxXoDxPGBIEcY3i8lh-C5NMSIKgWtwLjfjky_LQ6fASOzCtxL5VqDMOLUYb5zoUel-Tfw/exec';
+
+  async function callAPI(action, payload = {}) {
+    const res = await fetch(GAS_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // เลี่ยง CORS Preflight
+      body: JSON.stringify({ action, payload })
+    });
+    return await res.json();
+  }
+
+  // ตัวจำลอง google.script.run เพื่อให้โค้ดเดิมทั้งหมดทำงานได้โดยไม่ต้องแก้ทีละบรรทัด!
+  const google = {
+    script: {
+      run: {
+        withSuccessHandler(cb) {
+          return {
+            loginUser: (u, p) => callAPI('loginUser', { username: u, password: p }).then(cb),
+            registerUser: (n, u, p) => callAPI('registerUser', { fullname: n, username: u, password: p }).then(cb),
+            getAllUsers: () => callAPI('getAllUsers').then(cb),
+            updateUserStatus: (u, s) => callAPI('updateUserStatus', { username: u, status: s }).then(cb),
+            getSettings: () => callAPI('getSettings').then(cb),
+            setAllowRegister: (a) => callAPI('setAllowRegister', { isAllow: a }).then(cb),
+            getStudents: () => callAPI('getStudents').then(cb),
+            saveStudent: (id, name, cls) => callAPI('saveStudent', { studentId: id, studentName: name, classRoom: cls }).then(cb),
+            bulkImportStudents: (raw) => callAPI('bulkImportStudents', { rawText: raw }).then(cb),
+            deleteStudent: (id) => callAPI('deleteStudent', { studentId: id }).then(cb),
+            getAllAnswerKeys: () => callAPI('getAllAnswerKeys').then(cb),
+            saveAnswerKey: (data) => callAPI('saveAnswerKey', data).then(cb),
+            saveExamResult: (data) => callAPI('saveExamResult', data).then(cb),
+            getResults: () => callAPI('getResults').then(cb)
+          };
+        }
+      }
+    }
+  };
+</script>
 <!DOCTYPE html>
 <html lang="th">
 <head>
